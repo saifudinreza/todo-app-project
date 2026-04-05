@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Symfony\Contracts\Service\Attribute\Required;
 
 
+
 class AuthController extends Controller
 {
     public function register(Request $request)
