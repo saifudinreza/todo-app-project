@@ -16,7 +16,7 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|unique:user,email',
+            'email' => 'required|string|email|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
         ]);
 
@@ -45,12 +45,7 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
-        $user = User::create([
-            'email' => $validated['email'],
-            'password' => hash::make($validated['password']),
-        ]);
-
-        $token = $user->where('email', $validated['email'])->first();
+        $user = User::where('email', $validated['email'])->first();
 
         if (!$user || !Hash::check($validated['password'], $user->password)) {
             return response()->json([
