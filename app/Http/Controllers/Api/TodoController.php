@@ -105,7 +105,7 @@ class TodoController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Request $request, $id)
     {
 
     $todo = request()->user()->todos()->find($id);
@@ -125,7 +125,7 @@ class TodoController extends Controller
         ]);
     }
 
-    public function toggle(string $id)
+    public function toggle(Request $request, $id)
     {
 
     $todo = request()->user()->todos()->find($id);
@@ -145,7 +145,5 @@ class TodoController extends Controller
             'message' => 'Todo ditandai sebagai ' . $status,
             'data' => $todo
         ]);
-    }
-
-
+}
 }
